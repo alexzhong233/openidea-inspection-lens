@@ -1,19 +1,18 @@
 id = "muutot.inspection-lens"
 name = "Inspection Lens"
-version = "0.1.2"
-description = "Displays errors, warnings and other inspections inline at the end of the line, the way Inspection Lens / Error Lens does."
+version = "0.2.0"
+description = "Displays errors, warnings and other inspections inline at the end of the line, with line highlights and Markdown hover cards, the way Inspection Lens / Error Lens does."
 authors = ["Muu"]
 license = "Apache-2.0"
-change-notes = "0.1.2 — declares require-restart: the Plugins page offers a Restart IDE button after install, so inline diagnostics appear without a manual refresh. Needs an IDE release that carries the require-restart manifest field. 0.1.1 — rebuilt against OpenIDEA v0.1.45 (plugin API 1.8). 0.1.0 — first release: inline diagnostics from the Problems view, with appearance, hover and severity settings."
+change-notes = "0.2.0 — performance overhaul: only open or previously decorated files are rendered, settings and diagnostics are cached and re-read only when they change, and unchanged files cost no file reads or decoration updates. New: severity-tinted line backgrounds, Markdown hover cards with Reveal buttons (API 1.21), and a Toggle Visibility command. Rebuilt against OpenIDEA v0.1.61 (plugin API 1.24) and asks for the low-risk editor.read capability; drops the unsupported require-restart manifest field. 0.1.2 — declares require-restart: the Plugins page offers a Restart IDE button after install. 0.1.1 — rebuilt against OpenIDEA v0.1.45 (plugin API 1.8). 0.1.0 — first release."
 categories = ["tools"]
-engines.openidea = "^1.8"
-require-restart = true
+icon = "icons/icon.svg"
+icon-dark = "icons/icon-dark.svg"
+engines.openidea = "^1.24"
 wasm = "dist/plugin.wasm"
 activation = [
   "on-startup-finished",
   "on-event:file-opened",
-  "on-event:file-saved",
-  "on-event:editor-focused",
   "on-event:file-closed",
   "on-event:settings-changed",
   "on-event:problems-changed",
@@ -21,12 +20,37 @@ activation = [
 ]
 
 [capabilities]
-required = ["project.read", "events", "storage"]
+required = ["project.read", "editor.read", "events", "storage"]
+
+[capabilities.reasons]
+"project.read" = "Reads the Problems snapshot and document text to place annotations, and updates editor decorations."
+"editor.read" = "Lists the window's open editors and which ones have unsaved changes, so only visible files are decorated and edited lines stay aligned."
+"events" = "Wakes the plugin for diagnostics, file open/close and settings changes so annotations stay current."
+"storage" = "Remembers which files carry annotations across idle unloads, so stale ones can be cleared or restored."
 
 [[contributes.commands]]
 id = "refresh"
 title = "Inspection Lens: Refresh"
 category = "Inspection Lens"
+
+[[contributes.commands]]
+id = "toggle"
+title = "Inspection Lens: Toggle Visibility"
+category = "Inspection Lens"
+
+[[contributes.commands]]
+id = "reveal"
+title = "Inspection Lens: Reveal Problem"
+category = "Inspection Lens"
+hidden = true
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "toggle"
+
+[[contributes.menus]]
+menu = "tools"
+command = "toggle"
 
 [contributes.settings]
 title = "Inspection Lens"

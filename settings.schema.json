@@ -3,7 +3,14 @@
     "useEditorFont": {
       "type": "boolean",
       "title": "Use editor font",
-      "description": "Draw inline messages with the editor font and severity colours. Turning this off draws them muted, closer to the surrounding text; OpenIDEA renders annotations with the editor font either way.",
+      "description": "Draw inline messages with the severity colours. Turning this off draws them muted, closer to the surrounding text; OpenIDEA renders annotations with the editor font either way.",
+      "group": "Appearance",
+      "default": true
+    },
+    "highlightLines": {
+      "type": "boolean",
+      "title": "Highlight problem lines",
+      "description": "Tint the background of every line that carries a visible problem, using a faint shade of the severity colour.",
       "group": "Appearance",
       "default": true
     },
@@ -17,7 +24,7 @@
     "hoverMode": {
       "type": "string",
       "title": "Hover mode",
-      "description": "What a hover over an annotation shows. Plugin annotations cannot bind click intents in OpenIDEA, so the two click modes differ in the tooltip detail: the first shows the message with its tool, rule id and related locations, the second the message alone.",
+      "description": "What a hover over an annotation shows. Full shows a Markdown card with the category, tool, rule id, related locations and Reveal buttons; the message-only mode shows just the message text.",
       "group": "Behavior",
       "enum": [
         "Disabled",

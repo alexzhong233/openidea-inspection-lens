@@ -1,6 +1,6 @@
 [package]
 name = "openidea-plugin-muutot-inspection-lens"
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
 publish = false
 
@@ -11,7 +11,7 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-openidea-plugin = { git = "https://github.com/l0ng-ai/openidea", tag = "v0.1.45" }
+openidea-plugin = { git = "https://github.com/l0ng-ai/openidea", tag = "v0.1.61" }
 serde_json = "1"
 
 [profile.release]
